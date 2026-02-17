@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Salary Sheet 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 20px;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .header-subtitle {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .total-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .total-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .total-amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #4ade80;
+        }
+        
+        .rates-section {
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .toggle-btn, .edit-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #4ade80;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn:hover, .edit-btn:hover {
+            background: #4ade80;
+            color: #0f2027;
+        }
+        
+        .rates-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .rates-grid.hidden {
+            display: none;
+        }
+        
+        .rate-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .rate-box:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .rate-name {
+            font-size: 12px;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+        
+        .rate-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4ade80;
+        }
+        
+        .months-scroll {
+            padding: 0 20px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        
+        .months-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .months-container {
+            display: flex;
+            gap: 8px;
+            padding-bottom: 5px;
+        }
+        
+        .month-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            color: #ccc;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .month-btn.active {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 100%);
+            color: #4ade80;
+            border-color: #4ade80;
+            transform: scale(1.05);
+        }
+        
+        .month-btn:hover {
+            border-color: #4ade80;
+            color: white;
+        }
+        
+        .view-toggle {
+            padding: 0 20px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-btn {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #ccc;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-btn.active {
+            background: #4ade80;
+            color: #0f2027;
+            font-weight: bold;
+        }
+        
+        .card-container {
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+        
+        .day-card {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .day-card:hover {
+            border-color: #4ade80;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .day-date {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .day-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4ade80;
+        }
+        
+        .work-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .work-item {
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .work-name {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .work-output {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .work-amount {
+            font-size: 14px;
+            color: #4ade80;
+            margin-top: 2px;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 32, 39, 0.95);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #4ade80;
+            color: #0f2027;
+            transform: scale(1.05);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .add-btn {
+            background: linear-gradient(135deg, #0f2027 0%, #4ade80 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .add-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(74, 222, 128, 0.6);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .form-input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #4ade80;
+        }
+        
+        .save-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #0f2027 0%, #4ade80 100%);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+        
+        .all-days-list {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .day-summary {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #4ade80;
+        }
+        
+        .day-summary-date {
+            font-weight: bold;
+        }
+        
+        .day-summary-amount {
+            color: #4ade80;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .no-data {
+            color: #666;
+            font-style: italic;
+        }
+        
+        @media (max-width: 380px) {
+            .work-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <h1>
+                <div class="header-icon">💰</div>
+                Salary Sheet
+            </h1>
+            <div class="header-subtitle">Track your monthly earnings with fixed rates</div>
+            <div class="total-card">
+                <div class="total-label">Monthly Total</div>
+                <div class="total-amount" id="monthlyTotal">$0.00</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rates-section">
+        <div class="section-title">
+            <span>Current Fixed Rates (Tap to Edit)</span>
+            <div>
+                <button class="edit-btn" onclick="openRatesModal()">Edit</button>
+                <button class="toggle-btn" onclick="toggleRates()">Hide</button>
+            </div>
+        </div>
+        <div class="rates-grid" id="ratesGrid">
+            <div class="rate-box" onclick="openRatesModal()">
+                <div class="rate-name">Polishing</div>
+                <div class="rate-value" id="ratePolishing">$0.01/pc</div>
+            </div>
+            <div class="rate-box" onclick="openRatesModal()">
+                <div class="rate-name">Machining</div>
+                <div class="rate-value" id="rateMachining">$0.01/pc</div>
+            </div>
+            <div class="rate-box" onclick="openRatesModal()">
+                <div class="rate-name">Timing</div>
+                <div class="rate-value" id="rateTiming">$1.92/hr</div>
+            </div>
+            <div class="rate-box" onclick="openRatesModal()">
+                <div class="rate-name">Overtime</div>
+                <div class="rate-value" id="rateOvertime">$1.50/hr</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="months-scroll">
+        <div class="months-container" id="monthsContainer">
+            <button class="month-btn active" onclick="selectMonth(0)">Jan</button>
+            <button class="month-btn" onclick="selectMonth(1)">Feb</button>
+            <button class="month-btn" onclick="selectMonth(2)">Mar</button>
+            <button class="month-btn" onclick="selectMonth(3)">Apr</button>
+            <button class="month-btn" onclick="selectMonth(4)">May</button>
+            <button class="month-btn" onclick="selectMonth(5)">Jun</button>
+            <button class="month-btn" onclick="selectMonth(6)">Jul</button>
+            <button class="month-btn" onclick="selectMonth(7)">Aug</button>
+            <button class="month-btn" onclick="selectMonth(8)">Sep</button>
+            <button class="month-btn" onclick="selectMonth(9)">Oct</button>
+            <button class="month-btn" onclick="selectMonth(10)">Nov</button>
+            <button class="month-btn" onclick="selectMonth(11)">Dec</button>
+        </div>
+    </div>
+
+    <div class="view-toggle">
+        <button class="view-btn active" id="dayViewBtn" onclick="switchView('day')">Day View</button>
+        <button class="view-btn" id="monthViewBtn" onclick="switchView('month')">Month View</button>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+        <!-- Cards will be generated here -->
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeDay(-1)">
+            ← Prev
+        </button>
+        <button class="add-btn" onclick="openModal()">+</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeDay(1)">
+            Next →
+        </button>
+    </div>
+
+    <!-- Entry Modal -->
+    <div class="modal" id="entryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Add Entry</span>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <form id="entryForm" onsubmit="saveEntry(event)">
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-input" id="entryDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Polishing Output (pcs)</label>
+                    <input type="number" class="form-input" id="polishing" placeholder="0" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Machining Output (pcs)</label>
+                    <input type="number" class="form-input" id="machining" placeholder="0" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Timing Hours</label>
+                    <input type="number" class="form-input" id="timing" placeholder="0" min="0" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Overtime Hours</label>
+                    <input type="number" class="form-input" id="overtime" placeholder="0" min="0" step="0.5">
+                </div>
+                <button type="submit" class="save-btn" id="saveBtn">Save Entry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rates Edit Modal -->
+    <div class="modal" id="ratesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Edit Rates</span>
+                <button class="close-btn" onclick="closeRatesModal()">×</button>
+            </div>
+            <form id="ratesForm" onsubmit="saveRates(event)">
+                <div class="form-group">
+                    <label class="form-label">Polishing Rate ($ per piece)</label>
+                    <input type="number" class="form-input" id="editPolishing" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Machining Rate ($ per piece)</label>
+                    <input type="number" class="form-input" id="editMachining" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Timing Rate ($ per hour)</label>
+                    <input type="number" class="form-input" id="editTiming" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Overtime Rate ($ per hour)</label>
+                    <input type="number" class="form-input" id="editOvertime" step="0.01" min="0" required>
+                </div>
+                <button type="submit" class="save-btn">Save Rates</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let rates = JSON.parse(localStorage.getItem('salaryRates')) || {
+            polishing: 0.01,
+            machining: 0.01,
+            timing: 1.92,
+            overtime: 1.50
+        };
+
+        let currentMonth = 0;
+        let currentDay = 1;
+        let currentView = 'day';
+        let entries = JSON.parse(localStorage.getItem('salaryEntries')) || {};
+
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function init() {
+            updateRatesDisplay();
+            generateCards();
+            updateMonthlyTotal();
+            document.getElementById('entryDate').valueAsDate = new Date();
+        }
+
+        function updateRatesDisplay() {
+            document.getElementById('ratePolishing').textContent = `$${rates.polishing.toFixed(2)}/pc`;
+            document.getElementById('rateMachining').textContent = `$${rates.machining.toFixed(2)}/pc`;
+            document.getElementById('rateTiming').textContent = `$${rates.timing.toFixed(2)}/hr`;
+            document.getElementById('rateOvertime').textContent = `$${rates.overtime.toFixed(2)}/hr`;
+        }
+
+        function toggleRates() {
+            document.getElementById('ratesGrid').classList.toggle('hidden');
+        }
+
+        function openRatesModal() {
+            document.getElementById('editPolishing').value = rates.polishing;
+            document.getElementById('editMachining').value = rates.machining;
+            document.getElementById('editTiming').value = rates.timing;
+            document.getElementById('editOvertime').value = rates.overtime;
+            document.getElementById('ratesModal').classList.add('active');
+        }
+
+        function closeRatesModal() {
+            document.getElementById('ratesModal').classList.remove('active');
+        }
+
+        function saveRates(e) {
+            e.preventDefault();
+            rates = {
+                polishing: parseFloat(document.getElementById('editPolishing').value),
+                machining: parseFloat(document.getElementById('editMachining').value),
+                timing: parseFloat(document.getElementById('editTiming').value),
+                overtime: parseFloat(document.getElementById('editOvertime').value)
+            };
+            localStorage.setItem('salaryRates', JSON.stringify(rates));
+            updateRatesDisplay();
+            generateCards();
+            updateMonthlyTotal();
+            closeRatesModal();
+        }
+
+        function selectMonth(month) {
+            currentMonth = month;
+            document.querySelectorAll('.month-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index === month);
+            });
+            currentDay = 1;
+            if (currentView === 'month') {
+                generateMonthView();
+            } else {
+                generateCards();
+            }
+            updateMonthlyTotal();
+        }
+
+        function switchView(view) {
+            currentView = view;
+            document.getElementById('dayViewBtn').classList.toggle('active', view === 'day');
+            document.getElementById('monthViewBtn').classList.toggle('active', view === 'month');
+            
+            if (view === 'month') {
+                generateMonthView();
+            } else {
+                generateCards();
+            }
+        }
+
+        function generateCards() {
+            const container = document.getElementById('cardContainer');
+            container.innerHTML = '';
+            
+            const daysInMonth = new Date(2026, currentMonth + 1, 0).getDate();
+            
+            const dateKey = `2026-${String(currentMonth + 1).padStart(2, '0')}-${String(currentDay).padStart(2, '0')}`;
+            const entry = entries[dateKey] || {};
+            
+            const card = document.createElement('div');
+            card.className = 'day-card';
+            
+            const polishingAmt = (entry.polishing || 0) * rates.polishing;
+            const machiningAmt = (entry.machining || 0) * rates.machining;
+            const timingAmt = (entry.timing || 0) * rates.timing;
+            const overtimeAmt = (entry.overtime || 0) * rates.overtime;
+            const dayTotal = polishingAmt + machiningAmt + timingAmt + overtimeAmt;
+            
+            card.innerHTML = `
+                <div class="day-header">
+                    <div class="day-date">${currentDay} ${months[currentMonth]} 2026</div>
+                    <div class="day-total">$${dayTotal.toFixed(2)}</div>
+                </div>
+                <div class="work-types">
+                    <div class="work-item">
+                        <div class="work-name">Polishing</div>
+                        <div class="work-output">${entry.polishing || 0} pcs</div>
+                        <div class="work-amount">$${polishingAmt.toFixed(2)}</div>
+                    </div>
+                    <div class="work-item">
+                        <div class="work-name">Machining</div>
+                        <div class="work-output">${entry.machining || 0} pcs</div>
+                        <div class="work-amount">$${machiningAmt.toFixed(2)}</div>
+                    </div>
+                    <div class="work-item">
+                        <div class="work-name">Timing</div>
+                        <div class="work-output">${entry.timing || 0} hrs</div>
+                        <div class="work-amount">$${timingAmt.toFixed(2)}</div>
+                    </div>
+                    <div class="work-item">
+                        <div class="work-name">Overtime</div>
+                        <div class="work-output">${entry.overtime || 0} hrs</div>
+                        <div class="work-amount">$${overtimeAmt.toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(card);
+            
+            document.getElementById('prevBtn').disabled = currentDay === 1;
+            document.getElementById('nextBtn').disabled = currentDay === daysInMonth;
+        }
+
+        function generateMonthView() {
+            const container = document.getElementById('cardContainer');
+            container.innerHTML = '';
+            
+            const daysInMonth = new Date(2026, currentMonth + 1, 0).getDate();
+            
+            const listContainer = document.createElement('div');
+            listContainer.className = 'all-days-list';
+            
+            let hasData = false;
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = `2026-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const entry = entries[dateKey];
+                
+                if (entry && (entry.polishing || entry.machining || entry.timing || entry.overtime)) {
+                    hasData = true;
+                    const polishingAmt = (entry.polishing || 0) * rates.polishing;
+                    const machiningAmt = (entry.machining || 0) * rates.machining;
+                    const timingAmt = (entry.timing || 0) * rates.timing;
+                    const overtimeAmt = (entry.overtime || 0) * rates.overtime;
+                    const dayTotal = polishingAmt + machiningAmt + timingAmt + overtimeAmt;
+                    
+                    const summary = document.createElement('div');
+                    summary.className = 'day-summary';
+                    summary.innerHTML = `
+                        <div>
+                            <div class="day-summary-date">${day} ${months[currentMonth]} 2026</div>
+                            <div style="font-size: 12px; color: #888; margin-top: 4px;">
+                                P:${entry.polishing || 0} M:${entry.machining || 0} T:${entry.timing || 0}h O:${entry.overtime || 0}h
+                            </div>
+                        </div>
+                        <div class="day-summary-amount">$${dayTotal.toFixed(2)}</div>
+                    `;
+                    summary.onclick = () => {
+                        currentDay = day;
+                        switchView('day');
+                    };
+                    listContainer.appendChild(summary);
+                }
+            }
+            
+            if (!hasData) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div>No entries for ${months[currentMonth]}</div>
+                        <div style="font-size: 14px; margin-top: 10px;">Tap + button to add entries</div>
+                    </div>
+                `;
+            }
+            
+            container.appendChild(listContainer);
+            
+            document.getElementById('prevBtn').disabled = true;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function changeDay(direction) {
+            if (currentView !== 'day') return;
+            const daysInMonth = new Date(2026, currentMonth + 1, 0).getDate();
+            currentDay += direction;
+            if (currentDay < 1) currentDay = 1;
+            if (currentDay > daysInMonth) currentDay = daysInMonth;
+            generateCards();
+        }
+
+        function updateMonthlyTotal() {
+            let total = 0;
+            const daysInMonth = new Date(2026, currentMonth + 1, 0).getDate();
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = `2026-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const entry = entries[dateKey] || {};
+                
+                total += (entry.polishing || 0) * rates.polishing;
+                total += (entry.machining || 0) * rates.machining;
+                total += (entry.timing || 0) * rates.timing;
+                total += (entry.overtime || 0) * rates.overtime;
+            }
+            
+            document.getElementById('monthlyTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function openModal() {
+            document.getElementById('entryModal').classList.add('active');
+            const dateKey = `2026-${String(currentMonth + 1).padStart(2, '0')}-${String(currentDay).padStart(2, '0')}`;
+            document.getElementById('entryDate').value = dateKey;
+            
+            const entry = entries[dateKey] || {};
+            document.getElementById('polishing').value = entry.polishing || '';
+            document.getElementById('machining').value = entry.machining || '';
+            document.getElementById('timing').value = entry.timing || '';
+            document.getElementById('overtime').value = entry.overtime || '';
+        }
+
+        function closeModal() {
+            document.getElementById('entryModal').classList.remove('active');
+        }
+
+        function saveEntry(e) {
+            e.preventDefault();
+            
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.textContent = 'Saving...';
+            saveBtn.disabled = true;
+            
+            const date = document.getElementById('entryDate').value;
+            const polishing = parseFloat(document.getElementById('polishing').value) || 0;
+            const machining = parseFloat(document.getElementById('machining').value) || 0;
+            const timing = parseFloat(document.getElementById('timing').value) || 0;
+            const overtime = parseFloat(document.getElementById('overtime').value) || 0;
+            
+            entries[date] = {
+                polishing,
+                machining,
+                timing,
+                overtime
+            };
+            
+            localStorage.setItem('salaryEntries', JSON.stringify(entries));
+            
+            const entryDate = new Date(date);
+            if (entryDate.getMonth() === currentMonth) {
+                currentDay = entryDate.getDate();
+                if (currentView === 'month') {
+                    generateMonthView();
+                } else {
+                    generateCards();
+                }
+                updateMonthlyTotal();
+            }
+            
+            closeModal();
+            
+            saveBtn.textContent = '✓ Saved!';
+            setTimeout(() => {
+                saveBtn.textContent = 'Save Entry';
+                saveBtn.disabled = false;
+            }, 1000);
+        }
+
+        document.getElementById('entryModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.getElementById('ratesModal').addEventListener('click', function(e) {
+            if (e.target === this) closeRatesModal();
+        });
+
+        init();
+    </script>
+</body>
+</html>```
